@@ -1,4 +1,5 @@
-# Fails when a pull request or a push to main brings a secret or a private name.
+# Fails when a pull request or a push to main brings a secret, a private name, or
+# any other finding of the shared check (strict).
 # The check is shared: https://github.com/Ait0u5hi/gh-workflows, docs/checks.md.
 # The names come from the secret PRIVATE_NAMES and are never printed.
 name: Public Scan
@@ -23,5 +24,9 @@ permissions:
 jobs:
   public-scan:
     uses: Ait0u5hi/gh-workflows/.github/workflows/reusable-public-scan.yml@465536f3935ded5345955b4f7e16b3b5e911a766
+    with:
+      # Every finding fails: thread and session links, home paths and private
+      # addresses too, not only names and secrets.
+      strict: true
     secrets:
       private-names: ${{ secrets.PRIVATE_NAMES }}
