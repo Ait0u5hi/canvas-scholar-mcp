@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   public-scan:
-    uses: Ait0u5hi/gh-workflows/.github/workflows/reusable-public-scan.yml@f4977882cbf667a3102d9fccc2623882c3b21430
+    uses: Ait0u5hi/gh-workflows/.github/workflows/reusable-public-scan.yml@ebf05ffc956403cff6f9c875ab932ac0b0e2a803
     with:
       # Every finding fails: thread and session links, home paths and private
       # addresses too, not only names and secrets.
